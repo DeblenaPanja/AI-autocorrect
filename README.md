@@ -29,42 +29,54 @@ ai-grammar-corrector/
     ├── style.css              # UI styling
     └── script.js              # Handles API requests to the backend
 
-⚙️ Installation & Setup
+```
+
+##⚙️ Installation & Setup
 Follow these steps to run the project locally on your machine.
 
 1. Clone the repository
 Bash
+```code
 git clone [https://github.com/your-username/ai-grammar-corrector.git](https://github.com/your-username/ai-grammar-corrector.git)
 cd ai-grammar-corrector
-2. Set up the Backend
+```
+3. Set up the Backend
 Navigate to the backend folder and create a virtual environment:
 
 Bash
+```code
 cd backend
 python -m venv venv
+```
 Activate the virtual environment:
 
-Windows: venv\Scripts\activate
+Windows:``` venv\Scripts\activate```
 
-Mac/Linux: source venv/bin/activate
+Mac/Linux: ```source venv/bin/activate ```
 
 Install the required dependencies:
 
 Bash
+```code
 pip install -r requirements.txt
+```
 3. Configure the Environment Variables
 Create a file named .env inside the backend/ folder and add your NVIDIA API key:
 
 Plaintext
+```
 NVIDIA_API_KEY=nvapi-your-api-key-here
+```
 (Note: You can get a free API key from the NVIDIA API Catalog.)
 
 4. Run the Application
 Start the Flask backend server:
 
 Bash
+```
 python app.py
 The backend will run on http://127.0.0.1:5000/.
+```
 
 Finally, open the frontend/index.html file directly in your web browser to use the application! Type in any messy text and click Correct Text to see the AI in action.
 
