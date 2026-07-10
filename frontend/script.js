@@ -1,46 +1,66 @@
-const inputArea = document.getElementById('user-input');
-const correctBtn = document.getElementById('correct-btn');
-const outputBox = document.getElementById('output-box');
+const textInput = document.getElementById('text-input');
+const statusText = document.getElementById('status-text');
 
-if (inputArea && correctBtn && outputBox) {
-    const setOutput = (message, isEmpty = false) => {
-        outputBox.textContent = message;
-        outputBox.classList.toggle('empty-state', isEmpty);
-    };
+let typingTimer;
+const doneTypingInterval = 1500; // 1.5 seconds
 
-    correctBtn.addEventListener('click', async () => {
-        const textToFix = inputArea.value;
+// Listen for every keystroke
+textInput.addEventListener('input', () => {
+    // Clear the timer if the user keeps typing
+    clearTimeout(typingTimer);
+    
+    // Update the UI
+    statusText.textContent = "Typing...";
+    statusText.style.color = "#f39c12"; // Orange
 
-        if (!textToFix.trim()) {
-            setOutput('Please type something first!', true);
-            return;
-        }
+    if (textInput.value.trim() !== '') {
+        // If they stop typing for 1.5 seconds, run the AI function
+        typingTimer = setTimeout(autoCorrectText, doneTypingInterval);
+    } else {
+        statusText.textContent = "Ready";
+        statusText.style.color = "#888"; // Gray
+    }
+});
 
-        setOutput('✨ AI is thinking...');
-        correctBtn.disabled = true;
-        correctBtn.textContent = 'Correcting...';
+async function autoCorrectText() {
+    const originalText = textInput.value.trim();
+    if (!originalText) return;
 
-        try {
-            const response = await fetch('/correct', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ text: textToFix })
-            });
+    statusText.textContent = "Auto-correcting...";
+    statusText.style.color = "#3498db"; // Blue
 
-            if (!response.ok) {
-                throw new Error(`Server error: ${response.status}`);
+    try {
+        const response = await fetch('http://127.0.0.1:5000/correct', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: originalText })
+        });
+
+        const data = await response.json();
+
+        // If the AI successfully corrected it
+        if (data.corrected_text && !data.corrected_text.startsWith("Error:")) {
+            // Only replace the text if the AI actually made a change
+            if (originalText !== data.corrected_text) {
+                textInput.value = data.corrected_text;
             }
-
-            const data = await response.json();
-            setOutput(data.corrected_text || 'No correction returned.', false);
-        } catch (error) {
-            console.error('Connection Error:', error);
-            setOutput('⚠️ Oops! Could not connect to the AI server. Make sure Python is running.', false);
-        } finally {
-            correctBtn.disabled = false;
-            correctBtn.textContent = 'Correct Text ✨';
+            statusText.textContent = "Fixed! ✨";
+            statusText.style.color = "#2ecc71"; // Green
+        } else {
+            statusText.textContent = "No corrections needed.";
+            statusText.style.color = "#888";
         }
-    });
+    } catch (error) {
+        console.error("Error:", error);
+        statusText.textContent = "Server disconnected.";
+        statusText.style.color = "#e74c3c"; // Red
+    }
+
+    // Reset the status text back to "Ready" after 3 seconds
+    setTimeout(() => {
+        if (statusText.textContent === "Fixed! ✨" || statusText.textContent === "No corrections needed.") {
+            statusText.textContent = "Ready";
+            statusText.style.color = "#888";
+        }
+    }, 3000);
 }
