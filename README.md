@@ -31,7 +31,7 @@ ai-grammar-corrector/
 
 ```
 
-##⚙️ Installation & Setup
+## ⚙️ Installation & Setup
 Follow these steps to run the project locally on your machine.
 
 1. Clone the repository
