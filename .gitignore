@@ -1,0 +1,48 @@
+# =========================
+# API Keys and Secrets
+# =========================
+.env
+.env.*
+*.secret
+
+# =========================
+# Python Virtual Environments
+# =========================
+venv/
+env/
+.venv/
+Scripts/
+
+# =========================
+# Python Cache & Bytecode
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# =========================
+# Flask & Web Server Logs
+# =========================
+*.log
+instance/
+.webassets-cache
+
+# =========================
+# IDEs and Editors (VS Code)
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS Generated Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

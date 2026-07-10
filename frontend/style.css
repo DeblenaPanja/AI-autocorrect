@@ -1,0 +1,130 @@
+/* --- Global Reset & Typography --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6; /* Soft light gray background */
+    color: #1f2937;
+    line-height: 1.5;
+    padding: 2rem 1rem;
+}
+
+/* --- Main Layout --- */
+.container {
+    max-width: 1000px;
+    margin: 0 auto; /* Centers the app on the page */
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #2563eb; /* Nice modern blue */
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    color: #6b7280;
+}
+
+/* CSS Grid Magic: 
+   This puts the input and output side-by-side. 
+   If the screen is smaller than 768px, it automatically stacks them! 
+*/
+.app-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .app-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* --- Input and Output Areas --- */
+.input-area, .output-area {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: #374151;
+}
+
+/* Styling the Textarea and the Output Box so they match */
+textarea, #output-box {
+    width: 100%;
+    min-height: 250px;
+    padding: 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical; /* Allows the user to drag the box taller */
+    transition: border-color 0.2s ease;
+}
+
+/* A nice blue glow when the user clicks the textarea */
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#output-box {
+    background-color: #f9fafb;
+    overflow-y: auto;
+}
+
+/* Makes placeholder text look greyed out */
+.empty-state {
+    color: #9ca3af;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* --- The Button --- */
+button {
+    margin-top: 1.5rem;
+    padding: 0.875rem 1.5rem;
+    background-color: #2563eb;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s;
+}
+
+button:hover {
+    background-color: #1d4ed8; /* Slightly darker blue on hover */
+}
+
+button:active {
+    transform: scale(0.98); /* Satisfying little click effect */
+}
+
+/* How the button looks when JavaScript disables it during the loading phase */
+button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}

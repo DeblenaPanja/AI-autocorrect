@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Grammar Corrector</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="container">
+        <header>
+            <h1>AI Auto-Correct</h1>
+            <p>Fix grammar, spelling, and punctuation instantly.</p>
+        </header>
+
+        <main class="app-layout">
+            <div class="input-area">
+                <label for="user-input">Original Text</label>
+                <textarea id="user-input" placeholder="Type your messy sentences here..."></textarea>
+                
+                <button id="correct-btn">Correct Text ✨</button>
+            </div>
+
+            <div class="output-area">
+                <label for="output-box">Corrected Text</label>
+                <div id="output-box" class="empty-state">
+                    Your beautifully corrected text will appear here.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
