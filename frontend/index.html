@@ -3,32 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Grammar Corrector</title>
+    <title>AI Auto-Correct Tool</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
     <div class="container">
-        <header>
-            <h1>AI Auto-Correct</h1>
-            <p>Fix grammar, spelling, and punctuation instantly.</p>
-        </header>
-
-        <main class="app-layout">
-            <div class="input-area">
-                <label for="user-input">Original Text</label>
-                <textarea id="user-input" placeholder="Type your messy sentences here..."></textarea>
-                
-                <button id="correct-btn">Correct Text ✨</button>
+        <h1>AI Auto-Correct Tool ✨</h1>
+        <p>Start typing below. The AI will automatically fix your grammar and spelling when you pause.</p>
+        
+        <div class="editor-container">
+            <textarea id="text-input" placeholder="Type your text here..."></textarea>
+            
+            <div class="status-bar">
+                <span id="status-text">Ready</span>
             </div>
-
-            <div class="output-area">
-                <label for="output-box">Corrected Text</label>
-                <div id="output-box" class="empty-state">
-                    Your beautifully corrected text will appear here.
-                </div>
-            </div>
-        </main>
+        </div>
     </div>
 
     <script src="script.js"></script>
